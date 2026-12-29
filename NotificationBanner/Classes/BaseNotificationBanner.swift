@@ -519,7 +519,8 @@ open class BaseNotificationBanner: UIView {
             return 0
         }
 
-        return UIApplication.shared.statusBarFrame.height
+        return appWindow?.windowScene?.statusBarManager?.statusBarFrame.height
+            ?? UIApplication.shared.statusBarFrame.height
     }
 
     /**
@@ -702,14 +703,21 @@ open class BaseNotificationBanner: UIView {
 
     internal func shouldAdjustForDynamicIsland() -> Bool {
         return NotificationBannerUtilities.hasDynamicIsland()
-            && UIApplication.shared.statusBarOrientation.isPortrait
+            && isAppWindowPortraitWithTopSafeArea
             && (self.parentViewController?.navigationController?.isNavigationBarHidden ?? true)
     }
     
     internal func shouldAdjustForNotchFeaturedIphone() -> Bool {
         return NotificationBannerUtilities.isNotchFeaturedIPhone()
-            && UIApplication.shared.statusBarOrientation.isPortrait
+            && isAppWindowPortraitWithTopSafeArea
             && (self.parentViewController?.navigationController?.isNavigationBarHidden ?? true)
+    }
+
+    private var isAppWindowPortraitWithTopSafeArea: Bool {
+        guard let appWindow = appWindow else { return false }
+
+        return appWindow.bounds.height >= appWindow.bounds.width
+            && appWindow.safeAreaInsets.top > 0
     }
     /**
         Updates the scrolling marquee label duration
