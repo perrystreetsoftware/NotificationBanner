@@ -519,7 +519,8 @@ open class BaseNotificationBanner: UIView {
             return 0
         }
 
-        return appWindow?.windowScene?.statusBarManager?.statusBarFrame.height ?? 0
+        return appWindow?.windowScene?.statusBarManager?.statusBarFrame.height
+            ?? UIApplication.shared.statusBarFrame.height
     }
 
     /**
